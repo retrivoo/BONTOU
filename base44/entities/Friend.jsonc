@@ -1,0 +1,30 @@
+{
+  "name": "Friend",
+  "type": "object",
+  "properties": {
+    "friend_user_id": {
+      "type": "string"
+    },
+    "friend_username": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "friend_user_id",
+    "friend_username"
+  ],
+  "rls": {
+    "read": {
+      "created_by_id": "{{user.id}}"
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}

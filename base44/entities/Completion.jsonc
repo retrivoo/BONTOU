@@ -1,0 +1,73 @@
+{
+  "name": "Completion",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string"
+    },
+    "quest_id": {
+      "type": "string"
+    },
+    "goal_id": {
+      "type": "string"
+    },
+    "evidence_text": {
+      "type": "string"
+    },
+    "evidence_file_url": {
+      "type": "string"
+    },
+    "verification_status": {
+      "type": "string",
+      "enum": [
+        "verified",
+        "needs_more_evidence",
+        "rejected",
+        "suspicious",
+        "pending"
+      ],
+      "default": "pending"
+    },
+    "xp_awarded": {
+      "type": "number",
+      "default": 0
+    },
+    "ai_analysis": {
+      "type": "string"
+    },
+    "ai_confidence": {
+      "type": "number"
+    },
+    "review_flagged": {
+      "type": "boolean",
+      "default": false
+    },
+    "feedback": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "user_id",
+    "quest_id"
+  ],
+  "rls": {
+    "read": {
+      "data.user_id": "{{user.id}}"
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

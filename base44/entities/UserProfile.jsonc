@@ -1,0 +1,84 @@
+{
+  "name": "UserProfile",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string"
+    },
+    "username": {
+      "type": "string"
+    },
+    "avatar_color": {
+      "type": "string",
+      "default": "emerald"
+    },
+    "avatar_url": {
+      "type": "string"
+    },
+    "xp_total": {
+      "type": "number",
+      "default": 0
+    },
+    "level": {
+      "type": "number",
+      "default": 1
+    },
+    "xp_into_level": {
+      "type": "number",
+      "default": 0
+    },
+    "xp_for_next": {
+      "type": "number",
+      "default": 120
+    },
+    "goals_completed": {
+      "type": "number",
+      "default": 0
+    },
+    "quests_completed": {
+      "type": "number",
+      "default": 0
+    },
+    "streak_days": {
+      "type": "number",
+      "default": 0
+    },
+    "last_freeze_week": {
+      "type": "string"
+    },
+    "leaderboard_opt_in": {
+      "type": "boolean",
+      "default": true
+    },
+    "last_active_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "starter_seeded": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "user_id",
+    "username"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

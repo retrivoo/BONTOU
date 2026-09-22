@@ -1,0 +1,69 @@
+{
+  "name": "Achievement",
+  "type": "object",
+  "properties": {
+    "slug": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "icon": {
+      "type": "string",
+      "default": "Trophy"
+    },
+    "tier": {
+      "type": "string",
+      "enum": [
+        "bronze",
+        "silver",
+        "gold",
+        "platinum"
+      ],
+      "default": "bronze"
+    },
+    "condition_type": {
+      "type": "string",
+      "enum": [
+        "quests_completed",
+        "goals_completed",
+        "level_reached",
+        "growth_goals",
+        "hard_quest",
+        "first_quest",
+        "first_goal",
+        "streak"
+      ]
+    },
+    "condition_value": {
+      "type": "number",
+      "default": 1
+    }
+  },
+  "required": [
+    "slug",
+    "name",
+    "condition_type"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
