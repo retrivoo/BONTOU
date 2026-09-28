@@ -19,11 +19,6 @@ export const AuthProvider = ({ children }) => {
 
   const checkAppState = async () => {
     try {
-      // Request persistent storage so the saved session token survives app
-      // restarts and isn't evicted by the OS on mobile (home-screen PWAs).
-      if (typeof navigator !== "undefined" && navigator.storage && navigator.storage.persist) {
-        navigator.storage.persist().catch(() => {});
-      }
       setIsLoadingPublicSettings(true);
       setAuthError(null);
       
@@ -99,14 +94,6 @@ export const AuthProvider = ({ children }) => {
       
       // If user auth fails, it might be an expired token
       if (error.status === 401 || error.status === 403) {
-        // A genuinely expired/invalid session: drop the stale token so the
-        // next load shows login instead of looping on a dead token.
-        if (error.status === 401) {
-          try {
-            window.localStorage.removeItem('base44_access_token');
-            window.localStorage.removeItem('token');
-          } catch (e) { /* ignore */ }
-        }
         setAuthError({
           type: 'auth_required',
           message: 'Authentication required'

@@ -1,5 +1,5 @@
 {
-  "name": "Goalaso Of The Day",
+  "name": "untitled",
   "site": {
     "installCommand": "npm install",
     "buildCommand": "npm run build",
