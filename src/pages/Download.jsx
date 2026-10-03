@@ -19,7 +19,7 @@ import { Image } from "@/components/ui/image";
 // ─────────────────────────────────────────────────────────────
 const APP_NAME = "BONTOU";
 const APP_TAGLINE = "Install it directly — no store required.";
-const APK_URL = "https://www.mediafire.com/file/4y3uf66nhps6e5f/BONTOU.apk/file"; // ← your APK's public download URL
+const APK_URL = "https://www.mediafire.com/file/dce917yt4zboo8l/BONTOUApk.apk/file"; // ← your APK's public download URL
 const IOS_PWA_URL = "https://bontou.netlify.app";
 const APP_VERSION = "1.0.0";
 const APK_SIZE = "APK";
