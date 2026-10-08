@@ -1,0 +1,146 @@
+{
+  "name": "Device",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "owner_email": {
+      "type": "string"
+    },
+    "role": {
+      "type": "string",
+      "enum": [
+        "pc",
+        "relay"
+      ],
+      "default": "pc"
+    },
+    "device_id": {
+      "type": "string"
+    },
+    "agent_token_hash": {
+      "type": "string"
+    },
+    "pairing_code": {
+      "type": "string"
+    },
+    "pairing_expires": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "paired": {
+      "type": "boolean",
+      "default": false
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "online",
+        "offline",
+        "waking",
+        "connecting",
+        "shutting_down",
+        "restarting",
+        "unknown"
+      ],
+      "default": "unknown"
+    },
+    "remote_control_enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "hostname": {
+      "type": "string"
+    },
+    "os_version": {
+      "type": "string"
+    },
+    "agent_version": {
+      "type": "string"
+    },
+    "mac_address": {
+      "type": "string"
+    },
+    "lan_broadcast": {
+      "type": "string"
+    },
+    "adapters_json": {
+      "type": "string"
+    },
+    "installed_apps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "telemetry_json": {
+      "type": "string"
+    },
+    "wol_ready": {
+      "type": "boolean",
+      "default": false
+    },
+    "wol_notes": {
+      "type": "string"
+    },
+    "last_seen": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "last_wake_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "last_wake_status": {
+      "type": "string"
+    },
+    "settings_json": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.owner_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "data.owner_email": "{{user.email}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "data.owner_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "data.owner_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

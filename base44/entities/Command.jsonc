@@ -1,0 +1,119 @@
+{
+  "name": "Command",
+  "type": "object",
+  "properties": {
+    "owner_email": {
+      "type": "string"
+    },
+    "device_id": {
+      "type": "string"
+    },
+    "device_name": {
+      "type": "string"
+    },
+    "text": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "text",
+        "voice",
+        "quick",
+        "system"
+      ],
+      "default": "text"
+    },
+    "action": {
+      "type": "string"
+    },
+    "risk": {
+      "type": "string",
+      "enum": [
+        "safe",
+        "danger"
+      ],
+      "default": "safe"
+    },
+    "steps_json": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "awaiting_confirmation",
+        "pending",
+        "waiting_online",
+        "waking",
+        "executing",
+        "success",
+        "failed",
+        "cancelled",
+        "needs_relay"
+      ],
+      "default": "pending"
+    },
+    "reply": {
+      "type": "string"
+    },
+    "result_json": {
+      "type": "string"
+    },
+    "error": {
+      "type": "string"
+    },
+    "sent_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "completed_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "device_id",
+    "text"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.owner_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "data.owner_email": "{{user.email}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "data.owner_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "data.owner_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

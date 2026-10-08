@@ -1,13 +1,23 @@
 import { Toaster } from "@/components/ui/toaster"
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
-import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import { BrowserRouter as Router, Route, Routes, Navigate } from 'react-router-dom';
 import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import ScrollToTop from './components/ScrollToTop';
 // Add page imports here
-import Download from '@/pages/Download';
+import Login from '@/pages/Login';
+import Register from '@/pages/Register';
+import ForgotPassword from '@/pages/ForgotPassword';
+import ResetPassword from '@/pages/ResetPassword';
+import ProtectedRoute from '@/components/ProtectedRoute';
+import Shell from '@/components/jarvis/Shell';
+import Console from '@/pages/Console';
+import Devices from '@/pages/Devices';
+import Library from '@/pages/Library';
+import Activity from '@/pages/Activity';
+import Setup from '@/pages/Setup';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -35,9 +45,20 @@ const AuthenticatedApp = () => {
   // Render the main app
   return (
     <Routes>
-    {/* Add your page Route elements here */}
-    <Route path="/" element={<Download />} />
-    <Route path="*" element={<PageNotFound />} />
+      <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
+      <Route path="/forgot-password" element={<ForgotPassword />} />
+      <Route path="/reset-password" element={<ResetPassword />} />
+      <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/login" replace />} />}>
+        <Route element={<Shell />}>
+          <Route path="/" element={<Console />} />
+          <Route path="/devices" element={<Devices />} />
+          <Route path="/library" element={<Library />} />
+          <Route path="/activity" element={<Activity />} />
+          <Route path="/setup" element={<Setup />} />
+        </Route>
+      </Route>
+      <Route path="*" element={<PageNotFound />} />
     </Routes>
   );
 };

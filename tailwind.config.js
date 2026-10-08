@@ -11,6 +11,18 @@ module.exports = {
   			sm: 'calc(var(--radius) - 4px)'
   		},
   		colors: {
+  			jarvis: {
+  				bg: '#06070a',
+  				panel: '#0b0d12',
+  				raise: '#111419',
+  				line: '#1b2028',
+  				ink: '#e9eef5',
+  				dim: '#8593a3',
+  				accent: '#22d3ee',
+  				ok: '#34d399',
+  				warn: '#fbbf24',
+  				danger: '#f87171'
+  			},
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
   			card: {

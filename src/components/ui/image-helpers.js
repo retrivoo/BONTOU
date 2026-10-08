@@ -80,11 +80,10 @@ export function buildTransformUrl(
         : "al_c"
     )
   }
-  params.push(`q_${quality}`, "usm_0.66_1.00_0.01", "enc_webp", "quality_auto")
-  const outputName = /\.gif$/i.test(filename)
-    ? filename
-    : filename.replace(/\.[a-z0-9]+$/i, "") + ".webp"
-  return `${baseUrl}/v1/${crop ? "fill" : "fit"}/${params.join(",")}/${outputName}`
+  // Preserve GIF delivery; negotiate AVIF/WebP for other images via Accept.
+  const encoding = /\.gif$/i.test(filename) ? "enc_webp" : "enc_auto"
+  params.push(`q_${quality}`, "usm_0.66_1.00_0.01", encoding, "quality_auto")
+  return `${baseUrl}/v1/${crop ? "fill" : "fit"}/${params.join(",")}/${filename}`
 }
 
 export function buildSrcSet(parsed, options) {
